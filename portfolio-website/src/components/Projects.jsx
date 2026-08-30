@@ -141,7 +141,7 @@ const Projects = () => {
           <div style={{ width: '60px', height: '3px', background: 'linear-gradient(90deg,var(--primary),var(--secondary))', margin: '14px auto 0', borderRadius: '99px' }} />
           <p style={{ color: 'var(--text-sub)', marginTop: '16px', fontSize: '1rem', maxWidth: '560px', margin: '16px auto 0' }}>
             Real-world Salesforce solutions delivered across &nbsp;
-            <strong style={{ color: 'var(--primary)' }}>5+ industries</strong>
+            <strong style={{ color: 'var(--primary)' }}>4+ industries</strong>
           </p>
         </div>
 
