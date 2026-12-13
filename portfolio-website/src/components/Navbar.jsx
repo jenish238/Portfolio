@@ -15,12 +15,11 @@ const Navbar = () => {
       const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
       setScrollProgress(progress);
 
-      // Active section detection
-      const sections = ['home', 'about', 'experience', 'skills', 'certifications', 'education', 'achievements', 'projects', 'contact'];
+      // Active section detection: walk sections in DOM order and keep the
+      // last one whose top has scrolled past the navbar.
       let current = 'home';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+      for (const el of document.querySelectorAll('header[id], section[id]')) {
+        if (el.getBoundingClientRect().top <= 120) current = el.id;
       }
       setActiveSection(current);
     };
@@ -69,13 +68,20 @@ const Navbar = () => {
         </a>
 
         {/* Hamburger Menu */}
-        <div className="hamburger" onClick={toggleMenu}>
-          <span style={{ transform: isOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none' }}></span>
-          <span style={{ opacity: isOpen ? 0 : 1 }}></span>
-          <span style={{ transform: isOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }}></span>
-        </div>
+        <button
+          type="button"
+          className="hamburger"
+          onClick={toggleMenu}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+          aria-controls="primary-nav"
+        >
+          <span aria-hidden="true" style={{ transform: isOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none' }}></span>
+          <span aria-hidden="true" style={{ opacity: isOpen ? 0 : 1 }}></span>
+          <span aria-hidden="true" style={{ transform: isOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }}></span>
+        </button>
 
-        <ul className={`nav-links-list ${isOpen ? 'active' : ''}`}>
+        <ul id="primary-nav" className={`nav-links-list ${isOpen ? 'active' : ''}`}>
           {[
             ['home', 'Home'], ['projects', 'Projects'], ['experience', 'Experience'],
             ['skills', 'Skills'], ['testimonials', 'Results'], ['certifications', 'Expertise'],

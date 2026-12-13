@@ -34,7 +34,7 @@ const Experience = () => {
               February 2022 – February 2025 | Ahmedabad
             </p>
             <ul className="experience-list">
-              <li>Delivered over 12 complex <strong>Salesforce Implementations</strong> for clients in Healthcare, Financial Services, Real Estate, and **Renewable Energy** (Solar and Wind).</li>
+              <li>Delivered over 12 complex <strong>Salesforce Implementations</strong> for clients in Healthcare, Financial Services, Real Estate, and <strong>Renewable Energy</strong> (Solar and Wind).</li>
               <li>Mastered the development of high-performance <strong>Lightning Web Components (LWC)</strong> and complex <strong>Apex Trigger Frameworks</strong> to support multi-step business logic and massive data volumes.</li>
               <li>Implemented comprehensive <strong>CRM Automation workflows</strong> using Advanced Flows, OmniStudio (OmniScript, FlexCards), and Approval Processes, driving operational efficiency gains of 25% for internal teams.</li>
               <li>Engineered secure third-party integrations with global services including <strong>DocuSign, Stripe, OpenSolar, and WhatsApp Business API</strong>, facilitating seamless digital transformations for multiple enterprise clients.</li>

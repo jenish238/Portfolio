@@ -30,10 +30,16 @@ const Contact = () => {
           body: formData,
         },
       );
-      if (response.ok) {
+      // FormSubmit can answer HTTP 200 with { success: "false" } (e.g. form
+      // not yet activated), so check the body, not just the status code.
+      const data = await response.json().catch(() => null);
+      if (response.ok && String(data?.success) === "true") {
         setStatus("success");
         form.reset();
-      } else setStatus("error");
+      } else {
+        console.error("Form error:", data?.message ?? response.status);
+        setStatus("error");
+      }
     } catch (err) {
       console.error("Form error:", err);
       setStatus("error");
@@ -479,6 +485,15 @@ const Contact = () => {
                     type="hidden"
                     name="_subject"
                     value="New Contact Message from Portfolio!"
+                  />
+                  {/* Honeypot: bots fill it, FormSubmit drops those submissions */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ display: "none" }}
                   />
                   <div className="input-icon-wrapper">
                     <FaUser />
